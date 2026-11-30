@@ -40,7 +40,12 @@ def engine(request: pytest.FixtureRequest) -> Iterator[AuraFaceEngine]:
     if device == "cuda" and not cuda_available():
         pytest.skip("pas de GPU CUDA sur cette machine")
     if device not in _engines:
-        _engines[device] = AuraFaceEngine(_require_models(), device=device)  # type: ignore[arg-type]
+        try:
+            _engines[device] = AuraFaceEngine(_require_models(), device=device)  # type: ignore[arg-type]
+        except RuntimeError as exc:
+            # onnxruntime-gpu annonce CUDA même sans GPU ni bibliothèques CUDA (CI) : on vérifie
+            # en créant réellement la session.
+            pytest.skip(f"GPU CUDA inutilisable : {exc}")
     yield _engines[device]
 
 
