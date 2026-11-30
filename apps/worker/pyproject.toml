@@ -1,0 +1,20 @@
+[project]
+name = "findme-worker"
+version = "0.1.0"
+description = "Worker arq : index_photo, cluster_event, purge"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "arq>=0.26",
+  "pydantic-settings>=2.6",
+  "face-engine",
+]
+
+[tool.uv.sources]
+face-engine = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/findme_worker"]
