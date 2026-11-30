@@ -45,7 +45,7 @@ known-first-party = ["findme_api", "findme_worker", "face_engine"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["findme_api", "findme_worker", "face_engine"]
+files = ["apps/api/src", "apps/worker/src", "packages/face_engine/src", "scripts"]
 mypy_path = ["apps/api/src", "apps/worker/src", "packages/face_engine/src"]
 
 [[tool.mypy.overrides]]

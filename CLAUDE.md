@@ -22,6 +22,7 @@ Spec complète : docs/SPEC.md. La lire avant toute tâche. En cas de doute, la s
 ## Commandes
 Sous Windows sans make : `.\make.ps1 <cible>` (mêmes cibles).
 - make up        # docker compose : postgres, redis, s3, api, worker, web
+- make models    # télécharge YuNet + AuraFace, vérifie SHA-256 (voir MODELS.md)
 - make migrate   # alembic upgrade head
 - make test      # pytest + vitest (les tests `integration` exigent make up)
 - make lint      # ruff, mypy, eslint, tsc

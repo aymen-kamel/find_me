@@ -22,6 +22,7 @@ function Initialize-Env { if (-not (Test-Path .env)) { Copy-Item .env.example .e
 
 switch ($Target) {
     "install" { Invoke-Uv @("sync"); Invoke-Web @("ci") }
+    "models" { Invoke-Uv @("run", "python", "scripts/download_models.py") }
     "up" { Initialize-Env; Invoke-Step ($Compose + @("up", "-d", "--build", "--wait")) }
     "down" { Invoke-Step ($Compose + @("down")) }
     "logs" { Invoke-Step ($Compose + @("logs", "-f")) }
@@ -38,6 +39,6 @@ switch ($Target) {
     "e2e" { Write-Host "Pas encore de tests e2e : Playwright arrive à l'étape 10." }
     "bench" { Invoke-Uv @("run", "python", "benchmark/run.py") }
     default {
-        Write-Host "Cibles : install, up, down, logs, migrate, test, test-unit, lint, e2e, bench"
+        Write-Host "Cibles : install, models, up, down, logs, migrate, test, test-unit, lint, e2e, bench"
     }
 }
