@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: findme
+          POSTGRES_PASSWORD: findme
+          POSTGRES_DB: findme
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U findme -d findme"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      # Les services GitHub ne peuvent pas recevoir d'arguments de commande :
+      # le stockage S3 est lancé à la main, le bucket créé par le même conteneur d'init qu'en local.
+      - name: Stockage S3 (RustFS)
+        run: |
+          cp .env.example .env
+          docker compose -f infra/docker-compose.yml --env-file .env up -d s3
+          docker compose -f infra/docker-compose.yml --env-file .env up --exit-code-from s3-init s3-init
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+        env:
+          DATABASE_URL: postgresql://findme:findme@localhost:5432/findme
+          REDIS_URL: redis://localhost:6379/0
+          S3_ENDPOINT: http://localhost:9000
+          S3_ACCESS_KEY: findme
+          S3_SECRET_KEY: findme-secret
+          S3_BUCKET: findme
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
