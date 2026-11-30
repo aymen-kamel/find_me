@@ -44,7 +44,7 @@ def create_session(model_path: str, device: Device = "auto") -> ort.InferenceSes
     active = session.get_providers()
     if device == "cuda" and "CUDAExecutionProvider" not in active:
         raise RuntimeError(
-            "CUDA demandé mais indisponible (installer l'extra : uv sync --extra cuda)"
+            "CUDA demandé mais indisponible (installer l'extra : uv sync --extra gpu)"
         )
     return session
 
