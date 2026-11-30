@@ -5,6 +5,10 @@ description = "Plateforme photos d'événements par reconnaissance faciale (mono
 requires-python = ">=3.12,<3.13"
 dependencies = ["findme-api", "findme-worker", "face-engine"]
 
+[project.optional-dependencies]
+# Bibliothèques CUDA 13 / cuDNN 9 par pip (pas besoin du CUDA Toolkit) : uv sync --extra gpu
+gpu = ["face-engine[cuda]"]
+
 [dependency-groups]
 dev = [
   "pytest>=8.3",
@@ -17,10 +21,17 @@ dev = [
   "boto3>=1.35",
   "boto3-stubs[s3]>=1.35",
   "types-redis>=4.6",
+  "scikit-learn>=1.5",
+  "pillow>=11",
 ]
 
 [tool.uv]
 package = false
+# Machine de dev Windows + Linux (CI, Docker, GPU cloud) : chaque paquet doit avoir une roue pour les deux.
+required-environments = [
+  "sys_platform == 'win32' and platform_machine == 'AMD64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
 
 [tool.uv.workspace]
 members = ["apps/api", "apps/worker", "packages/face_engine"]
@@ -49,7 +60,7 @@ files = ["apps/api/src", "apps/worker/src", "packages/face_engine/src", "scripts
 mypy_path = ["apps/api/src", "apps/worker/src", "packages/face_engine/src"]
 
 [[tool.mypy.overrides]]
-module = ["arq", "arq.*"]
+module = ["arq", "arq.*", "onnxruntime", "onnxruntime.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
