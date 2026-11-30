@@ -1,0 +1,43 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Modèles IA (téléchargés par scripts/download_models.py)
+models/
+*.onnx
+
+# Données de benchmark : hors git, chiffrées (voir docs/SPEC.md)
+benchmark/data/
+benchmark/reports/
+
+# Copie d'origine de la spec (la référence est docs/SPEC.md)
+/Plateforme photos*.md
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
