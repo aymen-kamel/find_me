@@ -3,11 +3,13 @@ name = "face-engine"
 version = "0.1.0"
 description = "Interface FaceEngine : YuNet (détection) + AuraFace v1 (reconnaissance) en ONNX Runtime"
 requires-python = ">=3.12,<3.13"
-# Dépendances (onnxruntime-gpu, opencv, numpy) ajoutées à l'étape 3.
 dependencies = [
     "numpy>=2.0",
     "onnxruntime-gpu>=1.22",
     "opencv-python-headless>=4.10",
+    "pillow>=11",
+    "pillow-heif>=0.18",
+    "pyyaml>=6",
 ]
 
 [project.optional-dependencies]
@@ -19,6 +21,9 @@ cuda = [
     "nvidia-cufft>=12,<13",
     "nvidia-curand>=10.4,<11",
 ]
+
+[project.scripts]
+face_engine = "face_engine.cli:main"
 
 [build-system]
 requires = ["hatchling"]

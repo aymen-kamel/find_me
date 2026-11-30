@@ -23,6 +23,7 @@ dev = [
   "types-redis>=4.6",
   "scikit-learn>=1.5",
   "pillow>=11",
+  "types-pyyaml>=6.0.12.20261122",
 ]
 
 [tool.uv]
