@@ -3,10 +3,11 @@ COMPOSE := docker compose -f infra/docker-compose.yml --env-file .env
 UV ?= uv
 WEB := npm --prefix apps/web
 
-.PHONY: help install up down logs migrate test test-unit lint e2e bench
+.PHONY: help install models up down logs migrate test test-unit lint e2e bench
 
 help:
 	@echo "install   dépendances Python (uv) et web (npm)"
+	@echo "models    télécharge et vérifie les modèles IA (MODELS.md)"
 	@echo "up        lance postgres, redis, s3, api, worker, web (docker compose)"
 	@echo "down      arrête les services"
 	@echo "logs      suit les logs des services"
@@ -23,6 +24,9 @@ help:
 install:
 	$(UV) sync
 	$(WEB) ci
+
+models:
+	$(UV) run python scripts/download_models.py
 
 up: .env
 	$(COMPOSE) up -d --build --wait
