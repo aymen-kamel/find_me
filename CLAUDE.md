@@ -42,3 +42,5 @@ Sous Windows sans make : `.\make.ps1 <cible>` (mêmes cibles).
 ## Machine de dev
 - Windows, GPU RTX 3050 Laptop (6 Go VRAM, relevé par nvidia-smi) : batch d'embedding ≤ 32, FP16.
 - Le worker GPU tourne hors Docker sous Windows ; le conteneur worker est CPU.
+- GPU : `uv sync --extra gpu` installe CUDA 13 + cuDNN 9 par pip (pas de CUDA Toolkit). Sans cet extra, face_engine tourne sur CPU.
+- Le disque C: est presque plein : surveiller l'espace avant les gros téléchargements.

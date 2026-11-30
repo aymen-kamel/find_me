@@ -20,6 +20,7 @@ tests/integration      vérification des services Docker
 
 - Docker Desktop
 - [uv](https://docs.astral.sh/uv/) (installe Python 3.12 tout seul)
+- GPU NVIDIA (optionnel) : `uv sync --extra gpu`, puis `make models`
 - Node.js 22
 
 ## Démarrer

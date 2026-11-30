@@ -35,6 +35,16 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen
+      # Modèles IA (≈ 260 Mo) et visages LFW des tests de face_engine : téléchargés une fois, puis en cache.
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('scripts/download_models.py') }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/scikit_learn_data
+          key: lfw-pairs-v1
+      - run: uv run python scripts/download_models.py
       # Les services GitHub ne peuvent pas recevoir d'arguments de commande :
       # le stockage S3 est lancé à la main, le bucket créé par le même conteneur d'init qu'en local.
       - name: Stockage S3 (RustFS)
